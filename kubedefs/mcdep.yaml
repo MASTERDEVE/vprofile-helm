@@ -1,0 +1,29 @@
+
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: vprocache
+  labels:
+    app: vprocache
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: vprocache
+
+  template:
+    metadata:
+      labels:
+        app: vprocache
+
+    spec:
+      containers:
+        - name: vprocache
+          image: memcached
+          ports:
+            - name: vprocache-port
+              containerPort: 11211
+              protocol: TCP
